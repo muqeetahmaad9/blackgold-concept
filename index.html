@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Gold Restaurant, Attock</title>
+<meta name="description" content="Desi karahi, Turkish charcoal grill, Arabic mandi and Continental food at Mehria Mall, Attock. Order on WhatsApp or book a table.">
+<!-- Remove the next line when the restaurant approves the site and it goes live -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060504">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the menu</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Black Gold, back to top"><i aria-hidden="true">BG</i><span>Black Gold</span></a>
+  <small class="ctag" id="ctag" hidden title="A design concept, not the official Black Gold website">Concept</small>
+  <nav id="navlinks" aria-label="Main">
+    <a href="#order">Order</a>
+    <a href="#kitchen">Cuisines</a>
+    <a href="#menu">Full menu</a>
+    <a href="#floors">Floors</a>
+    <a href="#book">Book a table</a>
+  </nav>
+  <a class="mycart" id="mycart" href="#order"><span>My order</span><b id="navcount">0</b></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="navlinks">Menu</button>
+</header>
+
+<main>
+  <!-- 1. Turning table -->
+  <section class="hero" id="top" aria-label="Our dishes">
+    <div class="stage" id="stage">
+      <div class="tray" id="tray" aria-hidden="true"></div>
+      <div class="lid" id="lid" aria-hidden="true">
+        <svg viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d65f"/><stop offset=".28" stop-color="#d9962f"/><stop offset=".55" stop-color="#fdee7d"/><stop offset=".8" stop-color="#d08f2c"/><stop offset="1" stop-color="#f2c750"/></linearGradient>
+            <path id="arc" d="M 78 340 A 226 226 0 1 1 522 340"/>
+          </defs>
+          <circle cx="300" cy="300" r="298" fill="#0b0705"/>
+          <circle cx="300" cy="300" r="286" fill="none" stroke="#f0c14b" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 16.04"/>
+          <circle cx="300" cy="300" r="272" fill="url(#g1)"/>
+          <circle cx="300" cy="300" r="206" fill="#0b0705"/>
+          <circle cx="300" cy="300" r="194" fill="none" stroke="url(#g1)" stroke-width="7"/>
+          <g id="rays" stroke="#d9a23c" stroke-opacity=".5"></g>
+          <text class="ringtext"><textPath href="#arc" startOffset="50%" text-anchor="middle">The Magic of Arabic &amp; Continental Cuisine</textPath></text>
+          <text class="mono" x="292" y="372" text-anchor="middle" fill="url(#g1)">BG</text>
+        </svg>
+      </div>
+      <div class="spices" id="spices" aria-hidden="true"></div>
+
+      <div class="intro" id="intro">
+        <h1>The magic of Arabic &amp; Continental cuisine</h1>
+        <p>Desi karahi, Turkish charcoal grill, mandi and steaks at Mehria Mall, Attock. Tap a dish to see what goes in it.</p>
+        <div class="row">
+          <a class="btn" href="#order">Order food</a>
+          <a class="btn ghost" href="#book">Book a table</a>
+        </div>
+      </div>
+
+      <div class="spot" id="spot" aria-live="polite"></div>
+      <div class="steps" id="steps" role="group" aria-label="Choose a dish to look at"></div>
+    </div>
+  </section>
+
+  <!-- 2. Build your own -->
+  <section class="order" id="order">
+    <div class="orderhead">
+      <h2>Fill your table</h2>
+      <p>Add a dish and it lands on the table. Send the order on WhatsApp when it looks right.</p>
+    </div>
+    <div class="ordergrid">
+      <div class="plate"><div class="plateface" id="plate"></div><p class="platenote" id="platenote"></p></div>
+      <div class="picker">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Menu groups"></div>
+        <ul class="dishes" id="dishes" role="tabpanel"></ul>
+      </div>
+      <aside class="bill frame" aria-label="Your order">
+        <h3>Your order</h3>
+        <ul id="billlist"></ul>
+        <p class="total"><span>Total</span><strong id="total">Rs 0</strong></p>
+        <button class="btn wide" id="send" type="button">Send on WhatsApp</button>
+        <p class="deliver">Free delivery inside Mehria Town.</p>
+        <p class="msg" id="ordermsg" role="status"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. Cuisines -->
+  <section class="kitchen" id="kitchen">
+    <h2>Six cuisines, one table</h2>
+    <div class="strips" id="strips"></div>
+  </section>
+
+  <!-- 4. Menu book -->
+  <section class="menu" id="menu">
+    <div class="menuhead">
+      <h2>The full menu</h2>
+      <p>Prices in rupees.</p>
+      <div class="chapters" id="chapters" role="group" aria-label="Jump to a menu page"></div>
+    </div>
+    <div class="bookwrap"><div class="book" id="bookel" tabindex="0" role="group" aria-label="Menu book. Use the left and right arrow keys to turn pages."></div></div>
+    <div class="bookctl">
+      <button class="btn ghost" id="prev" type="button" aria-label="Previous page">Back</button>
+      <span id="pageno" role="status"></span>
+      <button class="btn" id="next" type="button" aria-label="Next page">Next</button>
+    </div>
+  </section>
+
+  <!-- 5. Floors -->
+  <section class="floors" id="floors">
+    <div class="archpic"><img id="floorimg" alt="" loading="lazy"></div>
+    <div>
+      <h2>Take the lift</h2>
+      <ul id="floorlist"></ul>
+    </div>
+  </section>
+
+  <!-- 6. Drinks -->
+  <section class="drinks" id="drinks">
+    <h2>Something <span class="swap" id="swap">minty</span> to drink</h2>
+    <div class="rail" id="rail" tabindex="0" role="group" aria-label="Drinks, scroll sideways"></div>
+  </section>
+
+  <!-- 7. Karahi / grill slider -->
+  <section class="versus">
+    <h2>Off the coals or out of the pan?</h2>
+    <div class="compare" id="compare">
+      <img src="img/photo/butter.webp" alt="Chicken handi steaming in a steel pan" loading="lazy">
+      <img class="top" src="img/photo/grill.webp" alt="Chicken skewers over smoking coals" loading="lazy">
+      <div class="side l"><strong>Grill</strong><span>Boti, tikka, Urfa and Adana</span></div>
+      <div class="side r"><strong>Handi</strong><span>Mughlai, makhni and jalfrezi</span></div>
+      <div class="handle" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" id="cmp" aria-label="Slide between grill and handi">
+    </div>
+  </section>
+
+  <!-- 8. Booking: take the lift, pick a table -->
+  <section class="booking" id="book">
+    <form id="bookform" novalidate>
+      <div class="bookhead">
+        <h2>Choose your table</h2>
+        <p>Take the lift to a floor and tap the table you want. The restaurant confirms it on WhatsApp.</p>
+      </div>
+      <div class="when">
+        <fieldset class="dayset">
+          <legend>Day</legend>
+          <div class="days" id="days"></div>
+        </fieldset>
+        <fieldset class="timeset">
+          <legend>Time</legend>
+          <div class="times" id="times"></div>
+        </fieldset>
+        <div class="field guestset">
+          <span id="guestlabel">Guests</span>
+          <div class="stepper" role="group" aria-labelledby="guestlabel">
+            <button type="button" data-g="-1" aria-label="One guest fewer">−</button>
+            <output id="guests">4</output>
+            <button type="button" data-g="1" aria-label="One more guest">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="planwrap">
+        <fieldset class="liftset">
+          <legend>Floor</legend>
+          <div class="liftpanel">
+            <p class="liftnow" aria-hidden="true"><span id="liftarrow"></span><b id="liftno">2</b></p>
+            <div class="lift" id="lift"></div>
+          </div>
+        </fieldset>
+        <div class="planbox">
+          <div class="plan" id="plan">
+            <div id="planart"></div>
+            <div class="doors" aria-hidden="true"><i class="door"></i><i class="door r"></i><b></b></div>
+          </div>
+          <div class="planbar">
+            <p id="planinfo" role="status"></p>
+            <button type="button" class="btn ghost" id="anytable" hidden>Let the restaurant choose</button>
+          </div>
+        </div>
+        <aside class="ticket frame" aria-label="Your reservation">
+          <p class="tickhead"><i aria-hidden="true">BG</i>Reservation request</p>
+          <dl id="ticket"></dl>
+          <div class="tickform">
+            <label class="field">Your name<input id="bname" name="name" autocomplete="name" maxlength="60"></label>
+            <label class="field">Phone number<input id="bphone" name="tel" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" maxlength="20"></label>
+            <button class="btn wide" type="submit">Send request on WhatsApp</button>
+            <p class="msg" id="bookmsg" role="status"></p>
+          </div>
+          <div class="seal" id="seal" hidden aria-hidden="true"><span>BG</span></div>
+        </aside>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="footgrid">
+    <p class="footbig">Black<br>Gold</p>
+    <dl>
+      <div><dt>Where</dt><dd id="faddr"></dd></div>
+      <div><dt>Open</dt><dd id="fhours"></dd></div>
+      <div><dt>Call</dt><dd id="fphones"></dd></div>
+    </dl>
+    <div class="row"><a class="btn" href="#order">Order food</a><a class="btn ghost" href="#book">Book a table</a></div>
+  </div>
+  <p class="small"><span id="concept" hidden>Design concept, not the official Black Gold website. Ingredients are typical recipes, not confirmed by the restaurant. </span>Food and room photos are stock images from Unsplash, listed in <a href="credits.txt">photo credits</a>.</p>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>
